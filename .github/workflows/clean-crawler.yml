@@ -6,8 +6,13 @@ name: Check In
 # 📌 操作方法 / How to use:
 #   1. 点击 "Run workflow" 按钮 / Click "Run workflow" button
 #   2. 每 7 天内至少运行一次 / Run at least once every 7 days
+#   3. 每周五北京时间 09:00 自动运行 / Also runs every Friday at 09:00 Beijing time
 
 on:
+  schedule:
+    # 每周五 09:00（北京时间）= 01:00 UTC。GitHub cron 只认 UTC。
+    # Friday 09:00 Asia/Shanghai = 01:00 UTC. GitHub cron is UTC only.
+    - cron: "0 1 * * 5"
   workflow_dispatch:
 
 jobs:
